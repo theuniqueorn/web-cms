@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Реферати</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="admin_style.css">
+<script src="admin_source.js" type="module"></script>
+
+
+<nav class="navbar">
+    <p class="main-title">Табло за курса по уеб:</p>
+    <a class="tab" id="abstracts-tab" href="abstracts.html">Реферати</a>
+    <a class="tab" id="projects-tab" href="projects.html">Проекти</a>
+    <a class="tab" id="defenses-tab" href="defenses.html">Защити</a>
+    <a class="tab" id="admin-tab" href="auth.html">Администраторско табло</a>
+</nav>
+
+</head>
+<body>
+
+<h1>Здравей, admin!</h1>
+
+<label for="links">Активиране на таб Защити</label>
+<input type="checkbox" id="links" name="links"><br/>
+
+<button name="saveChanges" id="saveChanges">Запази промените</button>
+<button name="acceptAll" id="acceptAll">Одобри всички</button>
+
+<div id="updateModal" class="modal">
+
+    <div class="modal-content">
+        <div class="topbar">
+            <span class="instructions" id="updateInstructions">Одобрявате ли тази тема за реферат?</span>
+            <span class="close closeUpdate">&times;</span>
+        </div>
+        <div id="updateError" class="modal-field"></div>
+        <div class="centered">
+            <button name="accept" id="accept">Одобрявам</button>
+            <button name="decline" id="decline">Не одобрявам</button>    
+        </div>
+    </div>
+</div>
+
+
+<table border="1" name="projectsTable" id="projectsTable">
+    <tr class="header">
+        <th>Статус</th>
+        <th>Номер на реферат</th>
+        <th>Тема на реферат</th>
+        <th>Примерни източници</th>
+        <th>Ваши източници</th>
+        <th>Съдържание на презентацията</th>
+        <th>Съдържание на използваните примери</th>
+        <th>Резюме на презентацията</th>
+        <th>Ключови думи</th>
+        <th>Коментари</th>
+    </tr>
+
+</table>
+
+</body>
+</html>

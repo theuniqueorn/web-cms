@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Проекти</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="projects_style.css">
+<script src="projects_source.js" type="module"></script>
+<nav class="navbar">
+    <p class="main-title">Табло за курса по уеб:</p>
+    <a class="tab" id="abstracts-tab" href="abstracts.html">Реферати</a>
+    <a class="tab" id="projects-tab" href="projects.html">Проекти</a>
+    <a class="tab" id="defenses-tab" href="defenses.html">Защити</a>
+    <a class="tab" id="admin-tab" href="auth.html">Администраторско табло</a>
+</nav>
+</head>
+<body>
+
+<button id="add_pr_button">Добави проект</button>
+<div id="modal_pr" class="modal">
+    <div class="modal-content">
+        <div class="bar">
+            <span id="fill_form">Добави проект!</span>
+            <button id="close_p">&times;</button>
+        </div>
+        <form>
+            <input type="text" class="modal-field" id="project_number" name="project_number" placeholder="Номер на проект">
+            <textarea class="modal-field" rows="2" id="project_name" name="project_name" placeholder="Тема на проект"></textarea>
+            <textarea class="modal-field" rows="7" id="description" name="description" placeholder="Описание и примерно разпределение"></textarea>
+            <textarea class="modal-field" rows="7" id="st1" name="st1" placeholder="Разпределение на работа за участник 1"></textarea>
+            <textarea class="modal-field" rows="7" id="st2" name="st2" placeholder="Разпределение на работа за участник 2"></textarea>
+            <textarea class="modal-field" rows="7" id="st3" name="st3" placeholder="Разпределение на работа за участник 3"></textarea>
+            <textarea class="modal-field" rows="7" id="integration" name="integration" placeholder="Евентуална интеграция с проект от една тема с един екип"></textarea>
+            <textarea class="modal-field" rows="7" id="requirements" name="requirements" placeholder="Списък с изисквания"></textarea>
+            <textarea class="modal-field" rows="7" id="comments" name="comments" placeholder="Коментари"></textarea>
+            <input type="number" class="modal-field" placeholder="Факултетен номер" id="studentID" name="studentID">
+            <input type="text" class="modal-field" placeholder="Име" id="studentName" name="studentName"> 
+            <button name="submit_pr" id="submit_pr">Добави</button>
+        </form>
+    </div>
+</div>
+
+<button id="add_st_button">Запиши се</button>
+<div id="modal_st" class="modal">
+    <div class="modal-content">
+        <div class="bar">
+            <span id="fill_form">Запиши се за проект!</span>
+            <button id="close_st">&times;</button>
+        </div>
+        <form>
+            <input type="text" class="modal-field" placeholder="Факултетен номер" id="st_id" name="st_id">
+            <input type="text" class="modal-field" placeholder="Име" id="st_name" name="st_name"> <br/>
+            <input type="text" class="modal-field" placeholder="Номер на проект" id="st_pr" name="st_pr"> <br/>
+            <br><br>        
+            <button name="submit_st" id="submit_st">Запиши</button>
+        </form>
+    </div>
+</div>
+
+<div id="update_modal_pr" class="modal">
+    <div class="modal-content">
+        <div class="bar">
+            <span id="fill_form">Промени проект!</span>
+            <button id="close_update">&times;</button>
+        </div>
+        <form>
+            <input type="text" class="modal-field" id="project_number_update" name="project_number_update" placeholder="Номер на проект">
+            <textarea class="modal-field" rows="2" id="project_name_update" name="project_name_update" placeholder="Тема на проект"></textarea>
+            <textarea class="modal-field" rows="7" id="description_update" name="description_update" placeholder="Описание и примерно разпределение"></textarea>
+            <textarea class="modal-field" rows="7" id="st1_update" name="st1_update" placeholder="Разпределение на работа за участник 1"></textarea>
+            <textarea class="modal-field" rows="7" id="st2_update" name="st2_update" placeholder="Разпределение на работа за участник 2"></textarea>
+            <textarea class="modal-field" rows="7" id="st3_update" name="st3_update" placeholder="Разпределение на работа за участник 3"></textarea>
+            <textarea class="modal-field" rows="7" id="integration_update" name="integration_update" placeholder="Евентуална интеграция с проект от една тема с един екип"></textarea>
+            <textarea class="modal-field" rows="7" id="requirements_update" name="requirements_update" placeholder="Списък с изисквания"></textarea>
+            <textarea class="modal-field" rows="7" id="comments_update" name="comments_update" placeholder="Коментари"></textarea>
+            <input type="text" class="modal-field" placeholder="Факултетен номер" id="st_id_update" name="st_id_update">
+            <input type="text" class="modal-field" placeholder="Име" id="st_name_update" name="st_name_update"> <br/>
+            <br><br>        
+            <button name="submit_update" id="submit_update">Промени</button>
+            <button name="unsubscribe" id="unsubscribe">Отпиши ме</button>
+        </form>
+    </div>
+</div>
+
+<p>* За редакция на проект натиснете върху съответния ред!</p>
+
+<table name="projects_table" id="projects_table">
+<tr>
+    <th>Номер</th>
+    <th>Тема</th>
+    <th>Описание и примерно разпределение</th>
+    <th>Участник 1</th>
+    <th>Участник 2</th>
+    <th>Участник 3</th>
+    <th>Интеграция с друг екип</th>
+    <th>Списък с изисквания</th>
+    <th>Коментар за проект</th>
+    <th>ФН на студент</th>
+    <th>Име на студент</th>
+</tr>
+</table>
+<button id="download" >Изтегли таблицата в CSV формат</button>
+<button id="load" >Зареди таблица</button>
+</body>
+</html>

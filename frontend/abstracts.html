@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Реферати</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="abstracts_style.css">
+<script src="abstracts_source.js" type="module"></script>
+
+
+<nav class="navbar">
+    <p class="main-title">Табло за курса по уеб:</p>
+    <a class="tab" id="abstracts-tab" href="abstracts.html">Реферати</a>
+    <a class="tab" id="projects-tab" href="projects.html">Проекти</a>
+    <a class="tab" id="defenses-tab" href="defenses.html">Защити</a>
+    <a class="tab" id="admin-tab" href="auth.html">Администраторско табло</a>
+</nav>
+
+</head>
+<body>
+
+
+    <button id="addBtn">Добави реферат</button>
+    <input type="file" id="csv-file-input" accept=".csv"">
+
+
+    <div id="addModal" class="modal">
+
+        <div class="modal-content" id="add-modal-content">
+            <div class="topbar">
+                <span class="instructions" id="addInstructions">Моля попълнете следните полета, за да добавите предложение за тема на реферат!</span>
+                <span class="close closeAdd">&times;</span>
+            </div>
+
+            <form id="addForm">
+                <div id="addFields">
+                    <label class="modal-label" for="addProjectNumber">Номер на реферат:</label>
+                    <input type="number" required class="modal-field projectNumber" id="addProjectNumber" name="addProjectNumber" ><br/>
+                    
+                    <label class="modal-label" for="addProjectName">Тема на реферат:</label>
+                    <input type="text" required class="modal-field projectName" id="addProjectName" name="addProjectName" > <br/>
+                    
+                    <label class="modal-label" for="addExamlpeResources">Примерни източници <i>(разделени със запетаи)</i>:</label>
+                    <textarea required class="modal-field examlpeResources" rows="4" id="addExamlpeResources" name="addExamlpeResources" ></textarea><br/>
+                    
+                    <label class="modal-label" for="addStudentResources">Използвани източници <i>(разделени със запетаи)</i>:</label>
+                    <textarea class="modal-field studentResources" rows="4" id="addStudentResources" name="addStudentResources"></textarea><br/>
+                    
+                    <label class="modal-label" for="addContentPresentation">Съдържание на презентацията:</label>
+                    <textarea class="modal-field contentPresentation" rows="4" id="addContentPresentation" name="addContentPresentation"></textarea><br/>
+                    
+                    <label class="modal-label" for="addContentExamples">Съдържание на използваните примери:</label>
+                    <textarea class="modal-field contentExamples" rows="4" id="addContentExamples" name="addContentExamples"></textarea><br/>
+                    
+                    <label class="modal-label" for="addSummaryPresentation">Резюме на презентацията:</label>
+                    <textarea class="modal-field summaryPresentation" rows="4" id="addSummaryPresentation" name="addSummaryPresentation"></textarea><br/>
+                    
+                    <label class="modal-label" for="addKeywords">Ключови думи:</label>
+                    <input type="text" class="modal-field keywords" id="addKeywords" name="addKeywords"><br/>
+                    
+                    <label class="modal-label" for="addComments">Коментари:</label>
+                    <textarea class="modal-field comments" rows="4" id="addComments" name="addComments"></textarea>
+                </div>
+                <div id="addError" class="modal-field"></div>
+                <br><br>
+                <div class="centered">
+                    <button name="submit" id="submit">Добави</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <div id="updateModal" class="modal">
+
+        <div class="modal-content">
+            <div class="topbar">
+                <span class="instructions" id="updateInstructions">Моля попълнете следните полета, за да промените данните за избрания от Вас реферат!</span>
+                <span class="close closeUpdate">&times;</span>
+            </div>
+
+            <form>
+                <label class="modal-label" for="updateProjectNumber">Номер на реферат:</label>
+                <input type="text" class="modal-field projectNumber" id="updateProjectNumber" name="updateProjectNumber"><br/>
+
+                <label class="modal-label"  for="updateProjectName">Тема на реферат:</label>
+                <input type="text" class="modal-field projectName" id="updateProjectName" name="updateProjectName"> <br/>
+
+                <label class="modal-label"  for="updateExamlpeResources">Примерни източници <i>(разделени със запетаи)</i>:</label>
+                <textarea class="modal-field examlpeResources" rows="4"  placeholder="Примерни източници" id="updateExamlpeResources" name="updateExamlpeResources"></textarea><br/>
+                
+                <label class="modal-label"  for="updateStudentResources">Използвани източници <i>(разделени със запетаи)</i>:</label>
+                <textarea class="modal-field studentResources" rows="4" id="updateStudentResources" name="updateStudentResources"></textarea><br/>
+                
+                <label class="modal-label"  for="updateContentPresentation">Съдържание на презентацията:</label>
+                <textarea class="modal-field contentPresentation" rows="4" id="updateContentPresentation" name="updateContentPresentation "></textarea><br/>
+                
+                <label class="modal-label"  for="updateContentExamples">Съдържание на използваните примери:</label>
+                <textarea class="modal-field contentExamples" rows="4" id="updateContentExamples" name="updateContentExamples"></textarea><br/>
+                
+                <label class="modal-label"  for="updateSummaryPresentation">Резюме на презентацията:</label>
+                <textarea class="modal-field summaryPresentation" rows="4" id="updateSummaryPresentation" name="updateSummaryPresentation"></textarea><br/>
+                
+                <label class="modal-label"  for="updateKeywords">Ключови думи:</label>
+                <input type="text" class="modal-field keywords" id="updateKeywords" name="updateKeywords"><br/>
+                
+                <label class="modal-label"  for="updateComments">Коментари:</label>
+                <textarea class="modal-field comments" rows="4" id="updateComments" name="updateComments"></textarea><br/>
+                <div id="updateError" class="modal-field"></div>
+                <br><br>
+
+                <div class="centered">
+                    <button name="update" id="update">Обнови</button>
+                    <button name="delete" id="delete">Изтрий</button>    
+                </div>
+                
+            </form>
+        </div>
+    </div>
+    
+
+
+<table border="1" name="projectsTable" id="projectsTable">
+    <tr class="header">
+        <th>Статус</th>
+        <th>Номер на реферат</th>
+        <th>Тема на реферат</th>
+        <th>Примерни източници</th>
+        <th>Ваши източници</th>
+        <th>Съдържание на презентацията</th>
+        <th>Съдържание на използваните примери</th>
+        <th>Резюме на презентацията</th>
+        <th>Ключови думи</th>
+        <th>Коментари</th>
+    </tr>
+
+</table>
+
+
+
+</body>
+</html>

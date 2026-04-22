@@ -1,0 +1,157 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    background-color: #333;
+    color: #fff;
+    padding: 0 30px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+  }
+  .main-title {
+    font-size: 1.5rem;
+    }
+  .tab {
+    font-size: 18px;
+    text-decoration: none;
+    color: #fff;
+    padding: 15px 20px;
+    margin: 0 20px;
+    transition: all 0.3s ease;
+  }
+  
+  .tab:hover {
+    color: #333;
+    background-color: #fff;
+    border-radius: 50px;
+  }
+  
+
+
+body{
+    background-color: #fbf3ef;
+}
+
+table {
+    margin: 25px;
+    background-color: #f3fefe;
+    border: 3px solid #0b5c4f;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 500px;
+}
+
+th, td, tr {
+    padding: 12px 12px;
+    border: 2px solid #0b5c4f;
+    border-radius: 10px;
+}
+
+p:not(.main-title){
+    margin: 10px;
+    padding: 10px;
+    font-size: 20px;
+}
+
+#add_pr_button, #add_st_button, #update_pr_button, #submit_pr, #submit_st, #submit_update,#unsubscribe, #download, #load {
+    border-radius: 10px;
+    font-size: 15px;
+    color: #0b5c4f;
+    background-color: #e3f8f7;
+    border: 3px solid #0b5c4f;
+    width: 250px;
+    margin: 10px;
+    padding: 10px;
+    cursor:pointer;
+}
+
+#add_pr_button, #add_st_button {
+    margin-top: 50px;
+}
+  
+#add_pr_button:hover, #add_st_button:hover, #submit_pr:hover, #submit_st:hover, #submit_update:hover, #unsubscribe:hover  {
+    background-color: #cbf7f3;
+    color: #0b5c4f;
+}
+
+#project_number_update, #st_id_update, #st_name_update{
+    pointer-events:none;
+}
+.modal {
+  display: none; 
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto; 
+  z-index: 1;
+}
+
+.modal-content {
+  margin: 5% auto;
+  padding: 20px;
+  background-color: #fffdf4;
+  border-radius: 10px;
+  border: 3px solid #0b5c4f; 
+  width: 80%; 
+}
+
+.modal-field{
+    padding: 12px 20px;
+    margin: 15px;
+    border: 2px solid #0b5c4f; 
+    outline: none;
+    border-radius: 10px;
+}
+
+.bar {
+    align-items: center;
+    display: flex;
+    justify-content: space-around;
+}
+
+#fill_form {
+    flex-grow: 1;
+    text-align: center;
+    color: #33938c;
+    font: 45px bold;
+    padding: 15px;
+}
+
+#close_p, #close_st, #close_update {
+  color: #0b5c4f;
+  font-size: 15px;
+  font-weight: bold;
+  border: none
+}
+
+#close_p:hover, #close_st:hover, #close_update:hover, #download:hover, #load:hover, 
+#close_p:focus, #close_st:focus, #close_update:focus, #download:focus, #load:hover {
+  cursor: pointer;
+}
+
+input, textarea, input::placeholder, textarea::placeholder {
+    font: 15px;
+}
+
+#project_number, #project_number_update{
+    width: 20%;
+}
+
+#project_name, #description, #st1, #st2, #st3, #integration, #requirements, #comments,
+#project_name_update, #description_update, #st1_update, #st2_update, #st3_update, 
+#integration_update, #requirements_update, #comments_update{
+    width:90%;
+    word-break: break-word;
+}
+
+
+#st_name{
+    width: 60%;
+}

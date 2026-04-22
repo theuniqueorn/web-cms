@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Реферати</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="defenses_style.css">
+<script src="defenses_source.js" type="module"></script>
+
+</head>
+
+
+<body>
+
+    <nav class="navbar">
+        <p class="main-title">Табло за курса по уеб:</p>
+        <a class="tab" id="abstracts-tab" href="abstracts.html">Реферати</a>
+        <a class="tab" id="projects-tab" href="projects.html">Проекти</a>
+        <a class="tab" id="defenses-tab" href="defenses.html">Защити</a>                  
+        <a class="tab" id="admin-tab" href="auth.html">Администраторско табло</a>
+    </nav>
+
+    <div id="content" >
+        <button class="main-button" id="addBtn">Създай празна таблица за защити на реферати</button>
+
+        <div id="addModal" class="modal">
+
+            <div class="modal-content" id="add-modal-content">
+                <div class="topbar">
+                    <span class="instructions" id="addInstructions">Създай таблица за защита на реферати:</span>
+                    <span class="close closeAdd">&times;</span>
+                </div>
+
+                <form id="addForm">
+                    <div id="addFields">
+                        <label class="modal-label" for="addDate">Дата на защита:</label>
+                        <input type="date" required class="modal-field date" id="addDate" name="addDate" > <br/>
+
+                        <label class="modal-label" for="addHourBegin">Начален час за започване за защити:</label>
+                        <input type="time" required class="modal-field begin" id="addHourBegin" name="addHourBegin" ><br/>
+
+                        <label class="modal-label" for="addHourEnd">Краен час за приключване за защити:</label>
+                        <input type="time" required class="modal-field end" id="addHourEnd" name="addHourEnd" ><br/>
+
+                        <label class="modal-label" for="addDuration">Време за защита на всеки студент (минути):</label>
+                        <input type="number" required class="modal-field duration" id="addDuration" name="addDuration" ><br/>
+                    </div>
+                    <div id="addError" class="modal-field"></div>
+                    <br><br>
+                    <div class="centered">
+                        <button name="submit" id="submit">Създай</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <div id="updateModal" class="modal">
+
+            <div class="modal-content">
+                <div class="topbar">
+                    <span class="instructions" id="updateInstructions">Моля попълнете следните полета за да се запишете за защита на реферат</span>
+                    <span class="close closeUpdate">&times;</span>
+                </div>
+
+                <form>
+                    <label class="modal-label" for="updateID">ID на защита:</label>
+                    <input type="number" required class="modal-field id" id="updateID" name="updateID" ><br/>
+
+                    <label class="modal-label" for="updateHour">Час на защита:</label>
+                    <input type="time" required class="modal-field hour" id="updateHour" name="updateHour" ><br/>
+
+                    <label class="modal-label" for="updateDate">Дата на защита:</label>
+                    <input type="date" required class="modal-field date" id="updateDate" name="updateDate" > <br/>
+                        
+                    <label class="modal-label" for="updateStudentGroup">Група на студент:</label>
+                    <input type="number" class="modal-field studentGroup" id="updateStudentGroup" name="updateStudentGroup" > <br/>
+                    
+                    <label class="modal-label" for="updateStudentName">Име на студент:</label>
+                    <input type="text" class="modal-field studentName" id="updateStudentName" name="updateStudentName"> <br/>
+                    
+                    <label class="modal-label" for="updateStudentSurname">Фамилия на студент:</label>
+                    <input type="text" class="modal-field studentSurname" id="updateStudentSurname" name="updateStudentSurname"> <br/>
+                    
+                    <label class="modal-label" for="updateAbstractNumber">Номер на реферат:</label>
+                    <input type="number"class="modal-field abstractNumber" id="updateAbstractNumber" name="updateAbstractNumber"> <br/>
+                    
+                    <label class="modal-label" for="updateAbstractTitle">Заглавие на реферат:</label>
+                    <input type="text" class="modal-field abstractTitle" id="updateAbstractTitle" name="updateAbstractTitle"> <br/>
+
+                    <div id="updateError" class="modal-field"></div>
+                    <br><br>
+
+                    <div class="centered">
+                        <button name="update" id="update">Обнови</button>
+                        <button name="reset" id="reset">Откажи тази защита</button>
+                        <button name="delete" id="delete">Изтрий дата за защита</button> 
+                        <button name="info" id="info">Информация</button>   
+                    </div>
+                    
+                </form>
+            </div>
+        </div>
+        
+
+        <div style="display: flex; justify-content: center; align-items: center; margin-top: 10%; height: 100vh;">
+            <table class="main-table" name="projectsTable" id="projectsTable">
+                <tr class="header">
+                    <th>Час</th>
+                    <th>Дата</th>
+                    <th>Административна група</th>
+                    <th>Име</th>
+                    <th>Фамилия</th>
+                    <th>Номер на реферат</th>
+                    <th>Тема на реферат</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
